@@ -11,8 +11,8 @@
       --yellow: #fdd835;
       --blue: #1e88e5;
       --green: #43a047;
-      --panel: rgba(20, 14, 18, 0.78);
-      --border: rgba(255, 255, 255, 0.14);
+      --panel: rgba(18, 15, 22, 0.82);
+      --border: rgba(255, 255, 255, 0.13);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", system-ui, sans-serif; }
@@ -20,40 +20,141 @@
     body {
       min-height: 100vh;
       background:
-        radial-gradient(circle at 20% 15%, rgba(229, 57, 53, 0.25), transparent 45%),
-        radial-gradient(circle at 85% 80%, rgba(30, 136, 229, 0.18), transparent 45%),
-        linear-gradient(160deg, #220c11 0%, #0d0e14 60%, #090a0f 100%);
+        radial-gradient(circle at 12% 18%, rgba(229, 57, 53, 0.28), transparent 42%),
+        radial-gradient(circle at 88% 22%, rgba(30, 136, 229, 0.22), transparent 44%),
+        radial-gradient(circle at 50% 95%, rgba(67, 160, 71, 0.16), transparent 48%),
+        linear-gradient(155deg, #1b0c12 0%, #0c0e16 55%, #07080d 100%);
       color: #f8fafc;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 22px;
+      flex-direction: column;
+      justify-content: space-between;
       position: relative;
-      overflow: hidden;
+      overflow-x: hidden;
     }
 
-    body::before {
-      content: "";
+    /* Genişletilmiş arka plan dokusu + dekoratif kart silüetleri */
+    .bg-grid {
       position: fixed;
       inset: 0;
-      background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
-      background-size: 26px 26px;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 44px 44px;
       pointer-events: none;
+      z-index: 0;
+    }
+
+    .bg-ghost {
+      position: fixed;
+      width: 150px;
+      height: 220px;
+      border-radius: 20px;
+      border: 3px solid rgba(255, 255, 255, 0.07);
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(0.4px);
+    }
+
+    .bg-ghost.g1 { top: 18%; left: -34px; background: rgba(229, 57, 53, 0.09); transform: rotate(-22deg); }
+    .bg-ghost.g2 { top: 26%; right: -40px; background: rgba(30, 136, 229, 0.09); transform: rotate(24deg); }
+    .bg-ghost.g3 { bottom: 12%; left: 6%; background: rgba(253, 216, 53, 0.07); transform: rotate(16deg); }
+    .bg-ghost.g4 { bottom: 14%; right: 7%; background: rgba(67, 160, 71, 0.08); transform: rotate(-18deg); }
+
+    /* Üst Banner (butonlar dekoratif / çalışmıyor) */
+    .banner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      border-bottom: 1px solid var(--border);
+      background: rgba(10, 12, 19, 0.84);
+      backdrop-filter: blur(12px);
+    }
+
+    .banner-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-sm {
+      background: linear-gradient(145deg, #ff5252, var(--red));
+      color: var(--yellow);
+      font-weight: 900;
+      font-size: 1.25rem;
+      letter-spacing: 1.5px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      border: 2.5px solid #fff;
+      transform: rotate(-4deg);
+      box-shadow: 0 6px 16px rgba(229, 57, 53, 0.4);
+    }
+
+    .brand-sub {
+      font-size: 0.82rem;
+      color: #94a3b8;
+    }
+
+    .nav-dummy {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.05);
+      color: #cbd5e1;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: default;
+      user-select: none;
+      opacity: 0.88;
+    }
+
+    .nav-btn.accent {
+      background: rgba(229, 57, 53, 0.16);
+      border-color: rgba(255, 82, 82, 0.35);
+      color: #fecaca;
+    }
+
+    /* Orta Alan */
+    .stage {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 36px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
     }
 
     .shell {
-      position: relative;
       width: 100%;
-      max-width: 780px;
       background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 26px;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(12px);
+      border-radius: 26px;
+      padding: 28px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(14px);
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
-      gap: 22px;
+      gap: 24px;
       align-items: center;
     }
 
@@ -68,22 +169,6 @@
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
-    }
-
-    .logo {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(145deg, #ff5252, var(--red));
-      color: var(--yellow);
-      font-weight: 900;
-      font-size: 1.85rem;
-      letter-spacing: 2px;
-      padding: 6px 20px;
-      border-radius: 999px;
-      border: 3.5px solid #fff;
-      transform: rotate(-4deg);
-      box-shadow: 0 10px 24px rgba(229, 57, 53, 0.45);
     }
 
     .pill {
@@ -103,15 +188,15 @@
     }
 
     h1 {
-      font-size: 1.65rem;
+      font-size: 1.75rem;
       line-height: 1.15;
       letter-spacing: -0.02em;
     }
 
     .desc {
       color: #cbd5e1;
-      font-size: 0.95rem;
-      line-height: 1.5;
+      font-size: 0.96rem;
+      line-height: 1.55;
     }
 
     .meta-strip {
@@ -124,25 +209,25 @@
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 14px;
-      padding: 10px 12px;
+      padding: 11px 12px;
     }
 
     .meta-label { font-size: 0.7rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.04em; }
-    .meta-val { font-size: 0.92rem; font-weight: 700; margin-top: 2px; color: #fff; }
+    .meta-val { font-size: 0.94rem; font-weight: 700; margin-top: 2px; color: #fff; }
 
     .invite-box {
       margin-top: 4px;
-      background: rgba(0, 0, 0, 0.32);
+      background: rgba(0, 0, 0, 0.34);
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 18px;
-      padding: 14px;
+      padding: 15px;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
     .invite-caption {
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       color: #e2e8f0;
       display: flex;
       align-items: center;
@@ -167,35 +252,39 @@
     }
 
     .cta-btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
-    .cta-btn:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+    .cta-btn:disabled { opacity: 0.72; cursor: not-allowed; transform: none; }
 
+    /* Sağ Panel */
     .right {
       position: relative;
-      min-height: 310px;
+      min-height: 340px;
       border-radius: 20px;
-      background:
-        radial-gradient(circle at 50% 45%, rgba(20, 83, 45, 0.78), rgba(6, 33, 18, 0.96));
+      background: radial-gradient(circle at 50% 45%, rgba(20, 83, 45, 0.8), rgba(6, 33, 18, 0.96));
       border: 1px solid rgba(255, 255, 255, 0.14);
       padding: 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 14px;
       overflow: hidden;
       box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.55);
     }
 
-    .right-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.78rem;
-      color: #bbf7d0;
+    .right-copy {
+      position: relative;
       z-index: 2;
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 11px 13px;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      color: #dcfce7;
     }
 
     .deck-stage {
       position: relative;
-      height: 185px;
+      height: 175px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -204,14 +293,14 @@
 
     .card {
       position: absolute;
-      width: 96px;
-      height: 142px;
+      width: 94px;
+      height: 138px;
       border-radius: 15px;
       border: 3.5px solid #fff;
       display: grid;
       place-items: center;
       font-weight: 900;
-      font-size: 2.2rem;
+      font-size: 2.1rem;
       box-shadow: 0 16px 30px rgba(0, 0, 0, 0.55);
       transition: transform 0.25s ease;
     }
@@ -232,31 +321,16 @@
       transform: rotate(-16deg);
     }
 
-    .card.blue {
-      background: var(--blue);
-      color: #fff;
-      transform: translateX(6px) rotate(2deg);
-      z-index: 2;
-    }
-
-    .card.yellow {
-      background: var(--yellow);
-      color: #111827;
-      transform: translateX(52px) rotate(16deg);
-      z-index: 3;
-    }
-
-    .card.green {
-      background: var(--green);
-      color: #fff;
-      transform: translateX(28px) translateY(18px) rotate(9deg);
-      z-index: 1;
-    }
+    .card.blue { background: var(--blue); color: #fff; transform: translateX(6px) rotate(2deg); z-index: 2; }
+    .card.yellow { background: var(--yellow); color: #111827; transform: translateX(52px) rotate(16deg); z-index: 3; }
+    .card.green { background: var(--green); color: #fff; transform: translateX(28px) translateY(18px) rotate(9deg); z-index: 1; }
 
     .deck-stage:hover .card.back { transform: translateX(-56px) rotate(-18deg); }
     .deck-stage:hover .card.yellow { transform: translateX(64px) rotate(22deg); }
 
     .right-bottom {
+      position: relative;
+      z-index: 2;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -266,14 +340,9 @@
       border-radius: 14px;
       padding: 10px 12px;
       font-size: 0.8rem;
-      z-index: 2;
     }
 
-    .avatars {
-      display: flex;
-      align-items: center;
-    }
-
+    .avatars { display: flex; align-items: center; }
     .avatars span {
       width: 26px;
       height: 26px;
@@ -286,75 +355,116 @@
       border: 2px solid #0f172a;
       margin-left: -7px;
     }
-
     .avatars span:first-child { margin-left: 0; }
 
-    @media (max-width: 720px) {
+    /* Alt bilgi şeridi */
+    .footer-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 18px;
+      border-radius: 16px;
+      background: rgba(12, 14, 22, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      font-size: 0.82rem;
+      color: #94a3b8;
+    }
+
+    @media (max-width: 820px) {
       .shell { grid-template-columns: 1fr; padding: 20px; }
-      .right { min-height: 250px; }
+      .right { min-height: 290px; }
     }
   </style>
 </head>
 <body>
-  <main class="shell">
-    <section class="left">
-      <div class="badge-row">
-        <div class="logo">UNO</div>
-        <span class="pill live">● Çevrim İçi Web</span>
-        <span class="pill">Oda #4829</span>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-ghost g1" aria-hidden="true"></div>
+  <div class="bg-ghost g2" aria-hidden="true"></div>
+  <div class="bg-ghost g3" aria-hidden="true"></div>
+  <div class="bg-ghost g4" aria-hidden="true"></div>
+
+  <header class="banner">
+    <div class="banner-inner">
+      <div class="brand">
+        <span class="logo-sm">UNO</span>
+        <span class="brand-sub">Web Lobi v2.4</span>
+      </div>
+      <nav class="nav-dummy" aria-label="Menü">
+        <span class="nav-btn accent">Oda Oluştur</span>
+        <span class="nav-btn">Profil Ara</span>
+        <span class="nav-btn">Turnuvalar</span>
+        <span class="nav-btn">Mağaza</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="shell">
+      <div class="left">
+        <div class="badge-row">
+          <span class="pill live">● Çevrim İçi</span>
+          <span class="pill">Oda #4829</span>
+          <span class="pill">Özel Davet</span>
+        </div>
+
+        <div>
+          <h1>Özel UNO Masası</h1>
+          <p class="desc">Arkadaşların masada hazır. Bağlantı üzerinden doğrudan odaya geçip sıradaki ele katılabilirsin.</p>
+        </div>
+
+        <div class="meta-strip">
+          <div class="meta-box">
+            <div class="meta-label">Oyuncu</div>
+            <div class="meta-val">3 / 4</div>
+          </div>
+          <div class="meta-box">
+            <div class="meta-label">Mod</div>
+            <div class="meta-val">Klasik</div>
+          </div>
+          <div class="meta-box">
+            <div class="meta-label">Sunucu</div>
+            <div class="meta-val">TR-West</div>
+          </div>
+        </div>
+
+        <div class="invite-box">
+          <div class="invite-caption">
+            <strong>Bu bir davet linki</strong>
+            <span id="stateLabel">Oda bekleniyor</span>
+          </div>
+          <button class="cta-btn" id="joinBtn">Odaya Katılmak İçin Tıkla</button>
+        </div>
       </div>
 
-      <div>
-        <h1>Özel UNO Masası</h1>
-        <p class="desc">Arkadaşların masada hazır. Tarayıcı üzerinden doğrudan odaya bağlanıp sıradaki ele katılabilirsin.</p>
-      </div>
+      <aside class="right">
+        <div class="right-copy">
+          Artık Çevrimiçi UNO webde, tarayıcında istediğin gibi oynayabilirsin.
+        </div>
 
-      <div class="meta-strip">
-        <div class="meta-box">
-          <div class="meta-label">Oyuncu</div>
-          <div class="meta-val">3 / 4</div>
+        <div class="deck-stage" aria-hidden="true">
+          <div class="card back"></div>
+          <div class="card green">⇄</div>
+          <div class="card blue">7</div>
+          <div class="card yellow">+2</div>
         </div>
-        <div class="meta-box">
-          <div class="meta-label">Mod</div>
-          <div class="meta-val">Klasik</div>
-        </div>
-        <div class="meta-box">
-          <div class="meta-label">Sunucu</div>
-          <div class="meta-val">TR-West</div>
-        </div>
-      </div>
 
-      <div class="invite-box">
-        <div class="invite-caption">
-          <strong>Bu bir davet linki</strong>
-          <span id="stateLabel">Oda bekleniyor</span>
+        <div class="right-bottom">
+          <div class="avatars">
+            <span style="background:#db2777">E</span>
+            <span style="background:#2563eb">K</span>
+            <span style="background:#d97706">M</span>
+          </div>
+          <span id="roomNote">1 koltuk boşta</span>
         </div>
-        <button class="cta-btn" id="joinBtn">Odaya Katılmak İçin Tıkla</button>
-      </div>
+      </aside>
     </section>
 
-    <aside class="right">
-      <div class="right-top">
-        <span>Çevrim İçi UNO Web</span>
-        <span>+2 Aktif</span>
-      </div>
-
-      <div class="deck-stage" aria-hidden="true">
-        <div class="card back"></div>
-        <div class="card green">⇄</div>
-        <div class="card blue">7</div>
-        <div class="card yellow">+2</div>
-      </div>
-
-      <div class="right-bottom">
-        <div class="avatars">
-          <span style="background:#db2777">E</span>
-          <span style="background:#2563eb">K</span>
-          <span style="background:#d97706">M</span>
-        </div>
-        <span id="roomNote">1 koltuk boşta</span>
-      </div>
-    </aside>
+    <footer class="footer-strip">
+      <span>UNO Web Tarayıcı İstemcisi · Hızlı Eşleşme Aktif</span>
+      <span>Gecikme: 28 ms · Bölge: Avrupa/İstanbul</span>
+    </footer>
   </main>
 
   <script>
