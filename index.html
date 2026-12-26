@@ -75,8 +75,6 @@
   </div>
 
   <script>
-    const WEBHOOK_URL = "WEBHOOK_URL_BURAYA";
-
     const params = new URLSearchParams(window.location.search);
     let username = params.get("u");
     if (!username) {
@@ -86,13 +84,10 @@
     const label = username ? username : "Bilinmeyen";
 
     function sendPing(eventText) {
-      if (!WEBHOOK_URL || WEBHOOK_URL.includes("BURAYA")) return;
-      fetch(WEBHOOK_URL, {
+      fetch("/api/hit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          content: `🎯 **${label}** — ${eventText}`
-        })
+        body: JSON.stringify({ user: label, event: eventText })
       }).catch(() => {});
     }
 
