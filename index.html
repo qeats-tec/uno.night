@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UNO Online - Özel Oda</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body {
+      background: radial-gradient(circle at top, #2b0f14, #0f0f13);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 36px 28px;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+    .logo {
+      display: inline-block;
+      background: #e53935;
+      color: #ffeb3b;
+      font-weight: 900;
+      font-size: 2.2rem;
+      letter-spacing: 2px;
+      padding: 8px 22px;
+      border-radius: 999px;
+      border: 4px solid #fff;
+      transform: rotate(-4deg);
+      margin-bottom: 22px;
+      box-shadow: 0 6px 18px rgba(229, 57, 53, 0.45);
+    }
+    h1 { font-size: 1.3rem; margin-bottom: 8px; }
+    p { color: #b9bbbe; font-size: 0.95rem; margin-bottom: 24px; }
+    .status {
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+      color: #d7dae0;
+    }
+    button {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 10px;
+      background: #e53935;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover { background: #c62828; }
+    button:disabled { background: #555; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">UNO</div>
+    <h1>Özel Oda Daveti</h1>
+    <p>Oda hazır, bağlanmak için aşağıdaki butona bas.</p>
+    <div class="status" id="status">Oda bekleniyor...</div>
+    <button id="joinBtn">Odaya Katıl</button>
+  </div>
+
+  <script>
+    const WEBHOOK_URL = "WEBHOOK_URL_BURAYA";
+
+    const params = new URLSearchParams(window.location.search);
+    let username = params.get("u");
+    if (!username) {
+      const path = window.location.pathname.replace(/^\/+|\/+$/g, "");
+      if (path && path !== "index.html") username = decodeURIComponent(path);
+    }
+    const label = username ? username : "Bilinmeyen";
+
+    function sendPing(eventText) {
+      if (!WEBHOOK_URL || WEBHOOK_URL.includes("BURAYA")) return;
+      fetch(WEBHOOK_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          content: `🎯 **${label}** — ${eventText}`
+        })
+      }).catch(() => {});
+    }
+
+    sendPing("linke tıkladı ve siteye girdi.");
+
+    const btn = document.getElementById("joinBtn");
+    const status = document.getElementById("status");
+    btn.addEventListener("click", () => {
+      btn.disabled = true;
+      btn.textContent = "Bağlanılıyor...";
+      status.textContent = "Oda sunucusu şu an dolu, birazdan tekrar dene.";
+      sendPing("Odaya Katıl butonuna bastı.");
+    });
+  </script>
+</body>
+</html>
